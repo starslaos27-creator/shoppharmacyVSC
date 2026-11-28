@@ -1,0 +1,47 @@
+﻿import { chromium, expect } from '@playwright/test';
+import assert from 'node:assert/strict';
+import { mkdtempSync, rmSync, mkdirSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+const dir=mkdtempSync(join(tmpdir(),'sabai-browser-'));
+process.env.DB_PATH=join(dir,'browser.sqlite');
+const {server}=await import('../Backend/src/server.js');
+const {db}=await import('../Backend/src/db.js');
+let browser;
+try {
+ await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve));
+ const url=`http://127.0.0.1:${server.address().port}`;
+ browser=await chromium.launch({channel:'msedge',headless:true});
+ const page=await browser.newPage({viewport:{width:1440,height:1100}});
+ const errors=[];page.on('pageerror',e=>errors.push(e.message));
+ await page.goto(url);await page.getByRole('heading',{name:'สุขภาพดี เริ่มต้นที่นี่'}).waitFor();
+ mkdirSync('test-results',{recursive:true});
+ await page.screenshot({path:'test-results/home-desktop.png',fullPage:true});
+ await page.getByRole('button',{name:'วิตามินและอาหารเสริม',exact:true}).click();
+ assert.equal(await page.locator('#home-products .product').count(),5);
+ await page.locator('#search-form input').fill('หน้ากาก');await page.locator('#search-form button[type=submit]').click();
+ await page.waitForURL('**/#/products?q=*');await expect(page.locator('.product')).toHaveCount(1);
+ await page.goto(url+'/#/products/1');await page.getByRole('heading',{name:'วิตามินซี 1000 มก.',exact:true}).waitFor();
+ await page.locator('.detail .qty input').fill('2');await page.getByRole('button',{name:'เพิ่มลงตะกร้า',exact:true}).click();
+ await page.goto(url+'/#/cart');await page.getByRole('heading',{name:'ตะกร้าสินค้า',exact:true}).waitFor();
+ await page.locator('#coupon-form input').fill('SABAI10');await page.getByRole('button',{name:'ใช้โค้ด',exact:true}).click();
+ await page.waitForFunction(()=>document.querySelector('.summary-line.total')?.textContent.includes('562'));
+ await page.getByRole('link',{name:'ดำเนินการสั่งซื้อ'}).click();await page.locator('#auth-form').waitFor();
+ await page.getByRole('link',{name:'สมัครสมาชิก',exact:true}).first().click();await page.locator('#auth-form[data-mode="register"]').waitFor();
+ await page.getByLabel('ชื่อ–นามสกุล',{exact:true}).fill('ลูกค้าทดสอบ');await page.getByLabel('เบอร์โทรศัพท์',{exact:true}).fill('0812345678');await page.getByLabel('อีเมล',{exact:true}).fill('browser@example.test');await page.getByLabel('รหัสผ่าน',{exact:true}).fill('securePassword123');await page.getByLabel('ยืนยันรหัสผ่าน',{exact:true}).fill('securePassword123');await page.locator('#auth-form button').click();
+ await page.locator('#checkout-form').waitFor();await page.getByLabel('ที่อยู่จัดส่ง (บ้านเลขที่ ตำบล อำเภอ จังหวัด)').fill('10 ถนนทดสอบ แขวงตัวอย่าง กรุงเทพ');await page.getByLabel('รหัสไปรษณีย์',{exact:true}).fill('10110');await page.locator('#checkout-form button').click();
+ await page.getByRole('heading',{name:'ได้รับคำสั่งซื้อแล้ว',exact:true}).waitFor();assert.match(await page.locator('.order').innerText(),/562/);
+ await page.locator('#main').getByRole('link',{name:'ติดตามคำสั่งซื้อ',exact:true}).click();await page.locator('#profile-form').waitFor();assert.equal(await page.locator('.order').count(),1);
+ db.prepare("UPDATE users SET role='admin' WHERE email=?").run('browser@example.test');await page.reload();await page.locator('#profile-form').waitFor();
+ await page.goto(url+'/#/admin/products');await page.getByRole('heading',{name:'สินค้าและสต๊อก',exact:true}).waitFor();await page.getByRole('button',{name:'+ เพิ่มรายการ',exact:true}).click();
+ await page.getByLabel('ชื่อสินค้า',{exact:true}).fill('สินค้าทดสอบเบราว์เซอร์');await page.getByLabel('ราคา',{exact:true}).fill('100');await page.getByLabel('ราคาเดิม',{exact:true}).fill('120');await page.getByLabel('สต๊อก',{exact:true}).fill('10');await page.locator('#entity-form button').click();await page.getByRole('cell',{name:'สินค้าทดสอบเบราว์เซอร์',exact:true}).waitFor();
+ await page.goto(url+'/#/admin/orders');await page.getByRole('button',{name:'ดู / จัดการ',exact:true}).click();await page.locator('#order-form select').selectOption({label:'จัดส่งแล้ว'});await page.getByLabel('เลขติดตามพัสดุ',{exact:true}).fill('TH123456789');await page.locator('#order-form button').click();await page.waitForFunction(()=>!document.querySelector('#modal').open);
+ await page.screenshot({path:'test-results/admin-desktop.png',fullPage:true});
+ await page.goto(url+'/#/');await page.getByRole('heading',{name:'สุขภาพดี เริ่มต้นที่นี่'}).waitFor();await page.setViewportSize({width:390,height:844});await page.screenshot({path:'test-results/home-mobile.png',fullPage:true});
+ assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth),'mobile must not overflow');
+ await page.goto(url+'/#/products/1');await page.getByRole('heading',{name:'วิตามินซี 1000 มก.',exact:true}).waitFor();await page.getByRole('button',{name:'รีวิวลูกค้า (0)',exact:true}).click();assert.equal(await page.locator('#tab-reviews').isVisible(),true);
+ assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth),'mobile detail must not overflow');
+ assert.deepEqual(errors,[]);
+ console.log('Browser checks passed: catalog, search, quantity, coupon, register, checkout, account, admin CRUD, order shipping, mobile layout; no JavaScript errors.');
+} finally {await browser?.close();await new Promise(resolve=>server.close(resolve));db.close();rmSync(dir,{recursive:true,force:true});}
+

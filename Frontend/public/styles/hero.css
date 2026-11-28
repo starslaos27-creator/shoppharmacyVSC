@@ -1,0 +1,27 @@
+.hero-layout{align-items:start}
+.hero-layout .category-panel{max-height:370px;overflow-y:auto;scrollbar-width:thin;scrollbar-color:#c4d9e8 transparent}
+.hero-layout .category-panel a{padding:4px 12px;gap:8px;font-size:12px;line-height:1.4}
+.hero-layout .category-panel .icon{width:16px;height:16px}
+.hero-layout .category-panel .all-categories{margin-top:3px;padding:7px 12px;font-size:12px}
+.hero{min-height:370px;align-self:start;grid-template-columns:1.2fr 1fr}
+.hero-copy{padding:25px 0 25px 30px}
+.hero .eyebrow{margin-bottom:8px}
+.hero h1{font-size:22px}
+.hero-title{font-size:32px;line-height:1.45}
+.hero-copy p{font-size:13px;margin:10px 0 14px}
+.hero-promises{display:flex;gap:18px;margin:0 0 18px;color:#0065cf}
+.hero-promises>div{display:flex;flex-direction:column;align-items:center;gap:7px;max-width:105px;text-align:center;flex:1}
+.hero-promises .icon{width:31px;height:31px;stroke-width:1.5}
+.hero-promises span{font-size:11px;font-weight:600;line-height:1.6}
+.hero .button{padding:9px 20px}
+.hero-art{height:100%;min-height:350px}
+.hero-art>.pack,.hero-art>img{display:none}
+.hero-art .art-circle{width:225px;height:225px}
+.hero-art .pack{transform:rotate(-7deg) scale(1.25);margin:25px 65px 0 0}
+.hero-art .pack.second{transform:rotate(8deg) scale(.95);margin:65px 0 0 100px}
+.hero-art:after{bottom:38px;height:43px;width:90%}
+.hero-art .float-badge{top:17px;right:12px;padding:8px 10px;font-size:10px}
+.hero-art .float-note{bottom:10px;font-size:10px}
+@media(max-width:1100px){.hero-copy{padding-left:22px}.hero-title{font-size:27px}.hero-promises{gap:8px}.hero-promises span{font-size:10px}.hero-art .art-circle{width:190px;height:190px}}
+@media(max-width:800px){.hero-layout .category-panel{max-height:none;overflow-x:auto;overflow-y:hidden}.hero{width:100%;min-height:350px}.hero-art{min-height:330px}.hero-title{font-size:30px}}
+@media(max-width:520px){.hero{grid-template-columns:1fr;min-height:0}.hero-copy{padding:23px 22px 155px}.hero h1{font-size:20px}.hero-title{font-size:28px}.hero-copy p{font-size:13px}.hero-promises{max-width:300px;gap:12px;margin-bottom:16px}.hero-promises span{font-size:11px}.hero-art{height:145px;min-height:0;width:170px;right:15px;bottom:16px}.hero-art .art-circle{width:135px;height:135px}.hero-art .pack{transform:rotate(-7deg) scale(.75);margin:0 50px 0 0}.hero-art .pack.second{transform:rotate(8deg) scale(.6);margin:25px 0 0 65px}.hero-art:after{bottom:3px;height:26px}}

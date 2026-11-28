@@ -1,0 +1,9 @@
+{
+  "name": "sabai-health-pharmacy-frontend",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "dev": "node --import ../Backend/src/load-env.js ../Backend/src/server.js",
+    "start": "node --import ../Backend/src/load-env.js ../Backend/src/server.js"
+  }
+}

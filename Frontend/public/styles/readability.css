@@ -1,0 +1,42 @@
+/* Readable text sizes across the storefront. */
+body{color:#000;font-size:15px}
+.category-panel a{font-size:14px;line-height:1.75;color:#000;padding:11px 15px}
+.category-panel .all-categories{font-size:14px;color:#000}
+.category-panel a:hover{color:#000}
+.product-info .brand{font-size:11px;letter-spacing:.6px;color:#000}
+.product .rating span,.product .stock{font-size:12px;color:#000}
+.product h3{color:#000}
+.section-heading p,.section-heading>a,.breadcrumb,.tab{font-size:14px;color:#000}
+small,.muted,.stock,.demo{color:#000}
+.benefit strong{font-size:14px;color:#000}
+.benefit small{font-size:12px;color:#000}
+.hero-copy p{font-size:15px;color:#000}
+.hero-foot,.float-note{font-size:12px;color:#000}
+.float-badge{font-size:12px;color:#000}
+.article-text>small,.article p{font-size:13px;color:#000}
+.article h3{font-size:15px;color:#000}
+.footer p,.footer a:not(.logo),.footer-bottom{font-size:13px;color:#000}
+.footer h3{font-size:15px;color:#000}
+.field,.info-grid p,.summary-line,.order-items{font-size:14px;color:#000}
+.field input,.field textarea,.field select,.filter-select{color:#000}
+.header .search input{font-size:14px;color:#000}
+input::placeholder,textarea::placeholder{color:#000;opacity:1}
+.header-actions .contact-head small,.header-actions .contact-head strong{color:#000}
+.header-actions .contact-head small{font-size:13px}
+.tab.active{color:#fff}
+.tab:hover{color:#fff}
+.tab.active:hover{color:var(--teal)}
+.promo small{font-size:11px;color:#fff}
+.promo p{font-size:13px;color:#fff}
+.promo a{font-size:14px}
+.pack-label small,.pack-label span{color:#fff}
+@media(max-width:800px){.category-panel a{font-size:14px}}
+@media(max-width:520px){
+ body{font-size:14px}
+ .category-panel a,.category-panel .all-categories{font-size:13px}
+ .benefit strong{font-size:12px}.benefit small{font-size:11px}
+ .hero-copy p{font-size:14px}.hero-foot{font-size:11px}
+ .section-heading p,.section-heading>a{font-size:12px}
+ .article h3{font-size:14px}.article-text>small{font-size:12px}
+ .header .search input{font-size:16px}
+}

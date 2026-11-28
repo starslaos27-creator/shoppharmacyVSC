@@ -1,0 +1,14 @@
+{
+  "name": "sabai-health-pharmacy-backend",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "dev": "node --import ./src/load-env.js ./src/server.js",
+    "start": "node --import ./src/load-env.js ./src/server.js",
+    "admin": "node --import ./src/load-env.js ./scripts/create-admin.js"
+  }
+}

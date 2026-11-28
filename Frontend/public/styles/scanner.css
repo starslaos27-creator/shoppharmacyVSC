@@ -1,0 +1,9 @@
+.header .search input{color:#5f6873;font-weight:400}
+.header .search input::placeholder{color:#8b929a;opacity:1;font-weight:400}
+.header .search .scan-button{background:#fff;color:#7a8490;border:0;border-left:1px solid #edf0f3;min-width:42px;padding:0 10px;flex-shrink:0}
+.header .search .scan-button:hover{color:#05a97d;background:#effaf6;box-shadow:none}
+.scan-actions{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:18px}
+.scan-file{position:relative;cursor:pointer;overflow:hidden}.scan-file input{position:absolute;inset:0;opacity:0;width:100%;cursor:pointer}
+.scan-file:focus-within{outline:3px solid #75b5e0;outline-offset:3px}
+#scan-video{width:100%;max-height:360px;border-radius:10px;background:#111}
+#scan-status{font-size:14px;color:#646e7b;margin:16px 0 0}
